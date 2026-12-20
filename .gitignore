@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# env and build
+.env
+dist/
+build/
+
+# local Node tools
+Files/
+node.exe
+nodevars.bat
+install_tools.bat
+npm
+npm.cmd
+npm.ps1
+npx
+npx.cmd
+npx.ps1
