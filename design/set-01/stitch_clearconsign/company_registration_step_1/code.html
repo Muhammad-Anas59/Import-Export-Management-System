@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Registration — Step 1 — ClearConsign</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B4F7C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003354',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#001D33',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-tint': '#FFEEDE',
+        'on-secondary-tint': '#2A1700',
+        'background': '#F5F7FA',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-subtle': '#ECF1FA',
+        'on-surface-muted': '#41474F',
+        'outline': '#DDE3EC',
+        'outline-strong': '#C1C7D0',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#CCFBF1',
+        'on-success-tint': '#134E4A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../landing/ClearConsignLanding.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
+          </span>
+          <span class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">ClearConsign</span>
+            <span aria-hidden="true" class="hidden md:inline-block w-px h-4 bg-outline-strong self-center"></span>
+            <span data-design-text-token="body-sm" class="hidden md:inline-block font-body text-body-sm text-on-surface-muted">Import and export, from order to delivery</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-on-surface-muted">Already registered?</span>
+          <a href="../company-admin-login/CompanyAdminLogin.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover">
+            Login
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Registration Container -->
+    <main class="flex-1 px-gutter-xl py-gutter-xl">
+      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Step Progress Bar -->
+        <nav aria-label="Registration progress" class="bg-surface border border-outline rounded p-gutter-md">
+          <ol class="grid grid-cols-3 gap-gutter-md">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">1</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company Profile</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Identity &amp; contact</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-surface-subtle text-on-surface-muted border border-outline flex items-center justify-center font-label text-label-md shrink-0">2</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Operations &amp; Licensing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Address, licenses &amp; scale</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-surface-subtle text-on-surface-muted border border-outline flex items-center justify-center font-label text-label-md shrink-0">3</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Review &amp; Submit</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Verify &amp; accept terms</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Step 1 Form Card -->
+        <section class="bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Step 1 of 3</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Company Profile</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Provide your legal business name, primary trade classification, and official contact details to provision your tenant workspace.
+            </p>
+          </div>
+
+          <form action="../company-registration-step-2/CompanyRegistrationStep2.html" method="get" class="flex flex-col gap-gutter-lg">
+            <!-- Company Name -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-company-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Legal Company Name
+              </label>
+              <input id="reg-company-name" name="company_name" type="text" required placeholder="e.g., Meridian Trade Ltd." value="Nordic Harbor Trading B.V." class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Must match your commercial registration and customs filings.
+              </span>
+            </div>
+
+            <!-- Business Type -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Business Type
+              </legend>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Select the classification that best describes your primary international trade activity.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                  <input type="radio" name="business_type" value="Importer" class="text-primary focus:ring-primary border-outline-strong">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Importer</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                  <input type="radio" name="business_type" value="Exporter" class="text-primary focus:ring-primary border-outline-strong">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Exporter</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded border border-primary bg-primary-tint cursor-pointer">
+                  <input type="radio" name="business_type" value="Trading company" checked class="text-primary focus:ring-primary border-outline-strong">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-tint">Trading company</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                  <input type="radio" name="business_type" value="Manufacturer-exporter" class="text-primary focus:ring-primary border-outline-strong">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Manufacturer-exporter</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-background cursor-pointer">
+                  <input type="radio" name="business_type" value="Distribution company" class="text-primary focus:ring-primary border-outline-strong">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Distribution company</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Email & Contact Number -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-email" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Business Email
+                </label>
+                <input id="reg-email" name="business_email" type="email" required placeholder="operations@company.com" value="operations@nordicharbor.nl" class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Used for verification notices and workspace activation.
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Contact Number
+                </label>
+                <input id="reg-phone" name="contact_number" type="tel" required placeholder="+31 10 000 0000" value="+31 10 489 2210" class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Include country code for international verification.
+                </span>
+              </div>
+            </div>
+
+            <!-- Country & City -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-country" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  Country
+                </label>
+                <select id="reg-country" name="country" required class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="Netherlands" selected>Netherlands</option>
+                  <option value="Germany">Germany</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="United States">United States</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reg-city" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                  City
+                </label>
+                <input id="reg-city" name="city" type="text" required placeholder="City" value="Rotterdam" class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Website or Social Media Link -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-website" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Website or Social Media Link
+              </label>
+              <input id="reg-website" name="website" type="url" placeholder="https://yourcompany.com" value="https://nordicharbor.nl" class="w-full rounded border border-outline-strong bg-surface px-3 py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Corporate website or official LinkedIn company page used during compliance review.
+              </span>
+            </div>
+
+            <!-- Actions -->
+            <div class="pt-gutter-md border-t border-outline flex items-center justify-end gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-lg py-2.5 rounded font-label transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue</span>
+                <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

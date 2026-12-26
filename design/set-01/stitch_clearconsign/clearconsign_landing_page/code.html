@@ -1,0 +1,831 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClearConsign — Import and export, from order to delivery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B4F7C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003354',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#001D33',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-tint': '#FFEEDE',
+        'on-secondary-tint': '#2A1700',
+        'background': '#F5F7FA',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-subtle': '#ECF1FA',
+        'on-surface-muted': '#41474F',
+        'outline': '#DDE3EC',
+        'outline-strong': '#C1C7D0',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#CCFBF1',
+        'on-success-tint': '#134E4A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Lockup -->
+        <a href="#" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
+          </span>
+          <span class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">ClearConsign</span>
+            <span aria-hidden="true" class="hidden xl:inline-block w-px h-4 bg-outline-strong self-center"></span>
+            <span data-design-text-token="body-sm" class="hidden xl:inline-block font-body text-body-sm text-on-surface-muted">Import and export, from order to delivery</span>
+          </span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#platform" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Platform</a>
+          <a href="#workflows" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Order to Delivery</a>
+          <a href="#roles" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Teams</a>
+          <a href="#landed-cost" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Landed Cost</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="#demo" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Login</a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-md py-2 rounded font-label transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-surface border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-primary-tint text-on-primary-tint border border-outline">
+              <i data-lucide="globe" aria-hidden="true" class="w-3.5 h-3.5 text-primary"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Import and export, from order to delivery</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Global trade operations in one unified ledger.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">
+                ClearConsign connects purchase orders, ocean and air shipments, customs documents, landed cost, and multi-currency finance for international trading companies.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#demo" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-md py-2.5 rounded font-label transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+                <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#workflows" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface border border-outline-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-md py-2.5 rounded font-label transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">See How It Works</span>
+              </a>
+            </div>
+
+            <!-- Feature Highlights Strip -->
+            <div class="w-full pt-gutter-lg border-t border-outline grid grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-1.5 text-primary">
+                  <i data-lucide="package-check" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Order-to-delivery</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">POs, freight &amp; customs in one record</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-1.5 text-primary">
+                  <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Landed cost</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Automated duty &amp; freight allocation</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-1.5 text-primary">
+                  <i data-lucide="landmark" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Multi-currency</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">FX-locked payables &amp; ledgers</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Workspace Preview (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="bg-background border border-outline rounded-lg p-gutter-md">
+              <div class="bg-surface border border-outline rounded overflow-hidden">
+                <!-- Preview Toolbar -->
+                <div class="px-gutter-md py-3 border-b border-outline flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+                      <i data-lucide="layers" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                    </span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ClearConsign Workspace</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-subtle text-on-surface-muted font-mono text-mono-sm">Meridian Trade Ltd.</span>
+                  </div>
+
+                  <!-- Interactive View Switcher -->
+                  <div role="tablist" aria-label="Workspace preview views" class="inline-flex items-center bg-background border border-outline rounded p-0.5 gap-0.5">
+                    <button type="button" role="tab" aria-selected="true" data-preview-tab="consignments" class="preview-tab px-3 py-1 rounded-sm font-label text-label-md bg-surface text-on-surface border border-outline cursor-pointer">
+                      Consignments
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-preview-tab="landed-cost" class="preview-tab px-3 py-1 rounded-sm font-label text-label-md text-on-surface-muted hover:text-on-surface border border-transparent cursor-pointer">
+                      Landed Cost
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-preview-tab="customs" class="preview-tab px-3 py-1 rounded-sm font-label text-label-md text-on-surface-muted hover:text-on-surface border border-transparent cursor-pointer">
+                      Customs Docs
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 1: Consignments Table -->
+                <div id="panel-consignments" role="tabpanel" class="p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="grid grid-cols-3 gap-gutter-md">
+                    <div class="bg-background border border-outline rounded p-3 flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Active Shipments</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">38</span>
+                    </div>
+                    <div class="bg-background border border-outline rounded p-3 flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">In Customs Review</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4</span>
+                    </div>
+                    <div class="bg-background border border-outline rounded p-3 flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Open Payables (USD)</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$412,850</span>
+                    </div>
+                  </div>
+
+                  <!-- COMPONENT: table-standard -->
+                  <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface border border-outline rounded overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="bg-background border-b border-outline">
+                        <tr>
+                          <th scope="col" class="px-gutter-md py-2.5">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Consignment</span>
+                          </th>
+                          <th scope="col" class="px-gutter-md py-2.5">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Corridor</span>
+                          </th>
+                          <th scope="col" class="px-gutter-md py-2.5">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Status</span>
+                          </th>
+                          <th scope="col" class="px-gutter-md py-2.5 text-right">
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Landed Cost</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-outline">
+                        <tr class="hover:bg-background transition-colors duration-state-change">
+                          <td class="px-gutter-md py-3">
+                            <div class="flex flex-col">
+                              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">CC-2026-0842</span>
+                              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">MSCU-482910-4</span>
+                            </div>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Shanghai → Rotterdam</span>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <!-- COMPONENT: badge-status-success -->
+                            <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-tint text-on-success-tint font-label">
+                              <i data-lucide="check-circle-2" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                              <span data-design-text-token="label-sm" class="font-label text-label-sm">Customs Cleared</span>
+                            </span>
+                          </td>
+                          <td class="px-gutter-md py-3 text-right">
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$48,920.00</span>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-background transition-colors duration-state-change">
+                          <td class="px-gutter-md py-3">
+                            <div class="flex flex-col">
+                              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">CC-2026-0839</span>
+                              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">MAEU-771042-9</span>
+                            </div>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ningbo → Los Angeles</span>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <!-- COMPONENT: badge-status-warning -->
+                            <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-tint text-on-secondary-tint font-label">
+                              <i data-lucide="clock" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                              <span data-design-text-token="label-sm" class="font-label text-label-sm">In Transit</span>
+                            </span>
+                          </td>
+                          <td class="px-gutter-md py-3 text-right">
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$114,300.00</span>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-background transition-colors duration-state-change">
+                          <td class="px-gutter-md py-3">
+                            <div class="flex flex-col">
+                              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">CC-2026-0835</span>
+                              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">AWB-176-904128</span>
+                            </div>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hamburg → Singapore</span>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <!-- COMPONENT: badge-status-info -->
+                            <span data-component-id="badge-status-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label">
+                              <i data-lucide="file-check-2" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                              <span data-design-text-token="label-sm" class="font-label text-label-sm">Docs Verified</span>
+                            </span>
+                          </td>
+                          <td class="px-gutter-md py-3 text-right">
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">EUR 29,480.00</span>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-background transition-colors duration-state-change">
+                          <td class="px-gutter-md py-3">
+                            <div class="flex flex-col">
+                              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">CC-2026-0831</span>
+                              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">HMMU-209481-2</span>
+                            </div>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Busan → Felixstowe</span>
+                          </td>
+                          <td class="px-gutter-md py-3">
+                            <!-- COMPONENT: badge-status-error -->
+                            <span data-component-id="badge-status-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-tint text-on-error-tint font-label">
+                              <i data-lucide="alert-circle" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                              <span data-design-text-token="label-sm" class="font-label text-label-sm">Hold — HS Review</span>
+                            </span>
+                          </td>
+                          <td class="px-gutter-md py-3 text-right">
+                            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">GBP 62,140.00</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 2: Landed Cost Breakdown -->
+                <div id="panel-landed-cost" role="tabpanel" hidden class="p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-outline pb-3">
+                    <div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">CC-2026-0842 · PO-4419</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Unit Landed Cost Allocation</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-primary-tint text-on-primary-tint font-mono text-mono-sm">FX Locked: 1 EUR = 1.0842 USD</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-md">
+                    <div class="bg-background border border-outline rounded p-3 flex justify-between items-center">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">FOB Goods Value</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$38,400.00</span>
+                    </div>
+                    <div class="bg-background border border-outline rounded p-3 flex justify-between items-center">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Ocean Freight &amp; BAF</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$4,620.00</span>
+                    </div>
+                    <div class="bg-background border border-outline rounded p-3 flex justify-between items-center">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Import Duty (HS 8471.30)</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$3,840.00</span>
+                    </div>
+                    <div class="bg-background border border-outline rounded p-3 flex justify-between items-center">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Port Drayage &amp; Brokerage</span>
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$2,060.00</span>
+                    </div>
+                  </div>
+                  <div class="bg-primary-tint border border-outline rounded p-3 flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-tint">Total Landed Cost (1,200 units · $40.77/unit)</span>
+                    <span data-design-text-token="title-lg" class="font-mono text-title-lg text-on-primary-tint tabular-nums">$48,920.00</span>
+                  </div>
+                </div>
+
+                <!-- Tab Panel 3: Customs Docs -->
+                <div id="panel-customs" role="tabpanel" hidden class="p-gutter-md flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-outline pb-3">
+                    <div>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">CC-2026-0842 · Rotterdam Customs</span>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Compliance Document Packet</h3>
+                    </div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-success">4 of 4 verified</span>
+                  </div>
+                  <ul class="divide-y divide-outline border border-outline rounded">
+                    <li class="px-gutter-md py-3 flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <i data-lucide="file-text" aria-hidden="true" class="w-4 h-4 text-primary"></i>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Commercial Invoice #INV-8821</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Signed &amp; Matched</span>
+                    </li>
+                    <li class="px-gutter-md py-3 flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <i data-lucide="file-text" aria-hidden="true" class="w-4 h-4 text-primary"></i>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Master Bill of Lading (MBL-4902)</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Telex Released</span>
+                    </li>
+                    <li class="px-gutter-md py-3 flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <i data-lucide="file-text" aria-hidden="true" class="w-4 h-4 text-primary"></i>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Packing List (18 Pallets · 14,200 kg)</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Verified</span>
+                    </li>
+                    <li class="px-gutter-md py-3 flex items-center justify-between">
+                      <div class="flex items-center gap-gutter-sm">
+                        <i data-lucide="file-text" aria-hidden="true" class="w-4 h-4 text-primary"></i>
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Certificate of Origin (Form A)</span>
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Stamped</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order-to-Delivery Pipeline -->
+      <section id="workflows" class="bg-background border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+              Every consignment tracked from order to delivery.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+              Replace disconnected spreadsheets and email threads with a single operational timeline shared across procurement, logistics, customs, warehouse, and finance.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm h-full">
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="clipboard-list" aria-hidden="true" class="w-4 h-4"></i>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Purchase Order</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Lock incoterms, SKU quantities, supplier deposits, and target ship dates.</p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm h-full">
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="ship" aria-hidden="true" class="w-4 h-4"></i>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Freight Booking</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Track ocean FCL/LCL, air waybills, vessel ETAs, and carrier milestones.</p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm h-full">
+              <div class="w-8 h-8 rounded bg-secondary-tint text-on-secondary-tint flex items-center justify-center">
+                <i data-lucide="file-check-2" aria-hidden="true" class="w-4 h-4"></i>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customs &amp; Docs</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Verify commercial invoices, packing lists, HS codes, and broker clearances.</p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm h-full">
+              <div class="w-8 h-8 rounded bg-primary-tint text-primary flex items-center justify-center">
+                <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4"></i>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Landed Cost</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Allocate duties, freight, insurance, and FX adjustments to every SKU.</p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm h-full">
+              <div class="w-8 h-8 rounded bg-success-tint text-on-success-tint flex items-center justify-center">
+                <i data-lucide="warehouse" aria-hidden="true" class="w-4 h-4"></i>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Delivery &amp; Close</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Confirm warehouse receipt, reconcile payables, and close consignment margin.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Platform Capabilities (2x2 Grid) -->
+      <section id="platform" class="bg-surface border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+              Built for multi-tenant trade complexity.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+              Each trading company operates in an isolated workspace with role-based permissions, audit logs, and multi-currency accounting.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Order &amp; Consignment Control</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Split shipments, partial deliveries, and incoterm rules</p>
+                </div>
+                <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="package-check" aria-hidden="true" class="w-4 h-4"></i>
+                </div>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Consolidate multiple supplier purchase orders into a single container or split large orders across phased air and sea consignments without losing line-item traceability.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Customs &amp; Document Compliance</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Versioned packets for brokers and port authorities</p>
+                </div>
+                <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" aria-hidden="true" class="w-4 h-4"></i>
+                </div>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Standardize commercial invoices, packing lists, bills of lading, and certificates of origin. Flag HS classification discrepancies before cargo reaches the port.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article id="landed-cost" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Landed Cost Engine</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">True per-SKU unit economics by weight, volume, or value</p>
+                </div>
+                <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4"></i>
+                </div>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Automatically apportion ocean freight, customs duties, port demurrage, and insurance across every SKU so finance and sales know exact gross margin on arrival.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Multi-Currency Trade Finance</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">FX-locked supplier payables, LCs, and freight invoices</p>
+                </div>
+                <div class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="landmark" aria-hidden="true" class="w-4 h-4"></i>
+                </div>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Track supplier deposits, letter-of-credit milestones, and carrier invoices in USD, EUR, GBP, CNY, and 38 other currencies with clean audit trails.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Role-Based Access Section -->
+      <section id="roles" class="bg-background border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+              One source of truth for every operational role.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+              Company Admins configure granular permissions so each department sees the exact consignments, documents, and financial controls they own.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-outline rounded p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Role Selector List (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter-xs" role="tablist" aria-label="Team roles">
+              <button type="button" role="tab" aria-selected="true" data-role-tab="admin" class="role-tab w-full text-left px-gutter-md py-3 rounded bg-primary-tint text-on-primary-tint border border-outline font-label text-label-lg flex items-center justify-between cursor-pointer">
+                <span>Company Admin</span>
+                <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-role-tab="trade" class="role-tab w-full text-left px-gutter-md py-3 rounded bg-surface text-on-surface-muted hover:bg-background border border-transparent font-label text-label-lg flex items-center justify-between cursor-pointer">
+                <span>Trade &amp; Procurement</span>
+                <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-role-tab="logistics" class="role-tab w-full text-left px-gutter-md py-3 rounded bg-surface text-on-surface-muted hover:bg-background border border-transparent font-label text-label-lg flex items-center justify-between cursor-pointer">
+                <span>Logistics &amp; Documentation</span>
+                <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-role-tab="warehouse" class="role-tab w-full text-left px-gutter-md py-3 rounded bg-surface text-on-surface-muted hover:bg-background border border-transparent font-label text-label-lg flex items-center justify-between cursor-pointer">
+                <span>Warehouse &amp; Finance</span>
+                <i data-lucide="chevron-right" aria-hidden="true" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Role Detail Panels (8 cols) -->
+            <div class="lg:col-span-8 bg-background border border-outline rounded p-gutter-lg">
+              <div id="role-admin" class="role-panel flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Company Admin</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Full visibility across trade margins, FX exposure, and multi-entity approvals.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-surface border border-outline font-mono text-mono-sm text-on-surface">Executive View</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tenant &amp; Role Governance</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Approve high-value purchase orders, manage staff access, and audit every document edit.</span>
+                  </div>
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Real-Time Margin Oversight</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Monitor landed cost variance by corridor, supplier, and product category before goods arrive.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="role-trade" hidden class="role-panel flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trade &amp; Procurement</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Create purchase orders, negotiate incoterms, and track supplier readiness.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-surface border border-outline font-mono text-mono-sm text-on-surface">Order Desk</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PO-to-Consignment Linking</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Convert approved supplier orders directly into export or import consignments.</span>
+                  </div>
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Supplier Milestone Alerts</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Flag factory delays early so logistics teams can rebook vessel space without demurrage.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="role-logistics" hidden class="role-panel flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Logistics &amp; Documentation</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Manage container bookings, bills of lading, HS codes, and customs clearance.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-surface border border-outline font-mono text-mono-sm text-on-surface">Ops &amp; Customs</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Broker-Ready Document Sets</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Track missing certificates, telex releases, and customs holds in one checklist.</span>
+                  </div>
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Container &amp; Port ETAs</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Coordinate drayage and port pickup windows as soon as customs clearance posts.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="role-warehouse" hidden class="role-panel flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Warehouse &amp; Finance</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Receive verified stock, allocate landed costs, and settle multi-currency invoices.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-surface border border-outline font-mono text-mono-sm text-on-surface">Receiving &amp; Ledger</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dock-to-Stock Verification</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Log pallet counts and damaged-unit exceptions against the original packing list.</span>
+                  </div>
+                  <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-1">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Automated Payables Matching</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Reconcile supplier, carrier, and duty invoices in any currency with locked FX rates.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Call to Action -->
+      <section id="demo" class="bg-primary text-on-primary">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint">ClearConsign · Import and export, from order to delivery</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-primary">
+              Bring every consignment onto one operational ledger.
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <a href="#demo" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary hover:bg-secondary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary px-gutter-lg py-3 rounded font-label transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Schedule a Walkthrough</span>
+              <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="layers" aria-hidden="true" class="w-3.5 h-3.5"></i>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ClearConsign</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Import and export, from order to delivery.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Platform</span>
+          <a href="#platform" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Orders &amp; Shipments</a>
+          <a href="#landed-cost" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Landed Cost</a>
+          <a href="#workflows" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Customs Vault</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Teams</span>
+          <a href="#roles" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Company Admins</a>
+          <a href="#roles" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Logistics &amp; Docs</a>
+          <a href="#roles" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Finance &amp; Warehouse</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Security &amp; Compliance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Multi-tenant isolation · Full audit trail</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 ClearConsign</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Workspace preview tabs
+      const previewTabs = document.querySelectorAll('.preview-tab');
+      const previewPanels = {
+        'consignments': document.getElementById('panel-consignments'),
+        'landed-cost': document.getElementById('panel-landed-cost'),
+        'customs': document.getElementById('panel-customs')
+      };
+
+      previewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-preview-tab');
+          previewTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-surface', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border-outline', active);
+            t.classList.toggle('text-on-surface-muted', !active);
+            t.classList.toggle('border-transparent', !active);
+          });
+          Object.entries(previewPanels).forEach(([key, panel]) => {
+            if (!panel) return;
+            if (key === target) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Role selector tabs
+      const roleTabs = document.querySelectorAll('.role-tab');
+      const rolePanels = {
+        'admin': document.getElementById('role-admin'),
+        'trade': document.getElementById('role-trade'),
+        'logistics': document.getElementById('role-logistics'),
+        'warehouse': document.getElementById('role-warehouse')
+      };
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-role-tab');
+          roleTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-primary-tint', active);
+            t.classList.toggle('text-on-primary-tint', active);
+            t.classList.toggle('border-outline', active);
+            t.classList.toggle('bg-surface', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+            t.classList.toggle('border-transparent', !active);
+          });
+          Object.entries(rolePanels).forEach(([key, panel]) => {
+            if (!panel) return;
+            if (key === target) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

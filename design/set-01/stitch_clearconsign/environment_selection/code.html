@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environment Selection — ClearConsign</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B4F7C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003354',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#001D33',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-tint': '#FFEEDE',
+        'on-secondary-tint': '#2A1700',
+        'background': '#F5F7FA',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-subtle': '#ECF1FA',
+        'on-surface-muted': '#41474F',
+        'outline': '#DDE3EC',
+        'outline-strong': '#C1C7D0',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#CCFBF1',
+        'on-success-tint': '#134E4A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Auth Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../landing/ClearConsignLanding.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
+          </span>
+          <span class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">ClearConsign</span>
+            <span aria-hidden="true" class="hidden md:inline-block w-px h-4 bg-outline-strong self-center"></span>
+            <span data-design-text-token="body-sm" class="hidden md:inline-block font-body text-body-sm text-on-surface-muted">Import and export, from order to delivery</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Step 1 of 2 · Workspace Access</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Content -->
+    <main class="flex-1 flex items-center justify-center px-gutter-xl py-section">
+      <div class="w-full max-w-4xl flex flex-col gap-gutter-xl">
+
+        <!-- Heading -->
+        <div class="flex flex-col gap-gutter-xs text-center items-center">
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface">
+            Select your operating environment
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-xl text-pretty">
+            Choose where to sign in. Sandbox and Production are completely isolated environments and never share data, users, or ledger records.
+          </p>
+        </div>
+
+        <!-- Two Visually Distinct Environment Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- SANDBOX CARD -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-secondary rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded bg-secondary-tint text-on-secondary-tint flex items-center justify-center shrink-0">
+                    <i data-lucide="flask-conical" aria-hidden="true" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sandbox</h2>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">sandbox.clearconsign.com</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-tint text-on-secondary-tint font-label text-label-sm">
+                  <i data-lucide="test-tube-2" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  <span>Non-Production</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Built for demos, workflow testing, and staff training. Experiment with sample purchase orders, customs filings, and landed cost rules safely.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-on-secondary-tint mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Preloaded with synthetic shipments and test HS codes</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-on-secondary-tint mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Resettable test data with zero impact on live operations</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-on-secondary-tint mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Separate credentials and isolated database cluster</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+              <a href="../company-admin-login/CompanyAdminLogin.html" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary hover:bg-secondary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 px-gutter-md py-2.5 rounded font-label transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Sandbox</span>
+                <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- PRODUCTION CARD -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" aria-hidden="true" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Production</h2>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">app.clearconsign.com</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-sm">
+                  <i data-lucide="lock" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                  <span>Live Data</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Real company operations and live trade ledgers. Manage active purchase orders, customs clearances, warehouse receipts, and multi-currency payables.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Live consignment tracking and customs document vault</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Audited landed cost calculations and FX-locked finance</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <i data-lucide="check" aria-hidden="true" class="w-4 h-4 text-primary mt-0.5 shrink-0"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Strict tenant isolation and role-based access control</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="../company-admin-login/CompanyAdminLogin.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-md py-2.5 rounded font-label transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Production</span>
+                <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4"></i>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Explicit Data Isolation Notice -->
+        <div class="bg-surface border border-outline rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="database" aria-hidden="true" class="w-4 h-4 text-primary shrink-0"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              <strong class="font-medium text-on-surface">Strict environment separation:</strong> Changes made in Sandbox never sync to Production, and Production accounts require separate authentication.
+            </span>
+          </div>
+          <a href="../super-admin-login/SuperAdminLogin.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover shrink-0">
+            Super Admin Portal
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>

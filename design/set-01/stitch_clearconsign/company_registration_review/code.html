@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Registration — Review — ClearConsign</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B4F7C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#003354',
+        'primary-tint': '#E8F2FF',
+        'on-primary-tint': '#001D33',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-tint': '#FFEEDE',
+        'on-secondary-tint': '#2A1700',
+        'background': '#F5F7FA',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-subtle': '#ECF1FA',
+        'on-surface-muted': '#41474F',
+        'outline': '#DDE3EC',
+        'outline-strong': '#C1C7D0',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-tint': '#CCFBF1',
+        'on-success-tint': '#134E4A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../landing/ClearConsignLanding.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" aria-hidden="true" class="w-4 h-4"></i>
+          </span>
+          <span class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">ClearConsign</span>
+            <span aria-hidden="true" class="hidden md:inline-block w-px h-4 bg-outline-strong self-center"></span>
+            <span data-design-text-token="body-sm" class="hidden md:inline-block font-body text-body-sm text-on-surface-muted">Import and export, from order to delivery</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">Nordic Harbor Trading B.V.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Review Container -->
+    <main class="flex-1 px-gutter-xl py-gutter-xl">
+      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Step Progress Bar -->
+        <nav aria-label="Registration progress" class="bg-surface border border-outline rounded p-gutter-md">
+          <ol class="grid grid-cols-3 gap-gutter-md">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+                <i data-lucide="check" aria-hidden="true" class="w-4 h-4"></i>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company Profile</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Completed</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+                <i data-lucide="check" aria-hidden="true" class="w-4 h-4"></i>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Operations &amp; Licensing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Completed</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">3</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Review &amp; Submit</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Verify &amp; accept terms</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Review Card -->
+        <section class="bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Step 3 of 3</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Review Company Registration</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Confirm all company, licensing, and ownership details before submitting your application for verification.
+            </p>
+          </div>
+
+          <!-- Section 1: Company Profile -->
+          <div class="bg-background border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Company Profile</h2>
+              <a href="../company-registration-step-1/CompanyRegistrationStep1.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                <i data-lucide="pencil" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                <span>Edit</span>
+              </a>
+            </div>
+            <dl class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Company Name</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Nordic Harbor Trading B.V.</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Business Type</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Trading company</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Location</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rotterdam, Netherlands</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Business Email</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">operations@nordicharbor.nl</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Contact Number</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">+31 10 489 2210</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Website</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">https://nordicharbor.nl</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Section 2: Address & Owner -->
+          <div class="bg-background border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Address &amp; Primary Director</h2>
+              <a href="../company-registration-step-2/CompanyRegistrationStep2.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                <i data-lucide="pencil" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                <span>Edit</span>
+              </a>
+            </div>
+            <dl class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Registered Address</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Waalhaven Oostzijde 142, 3087 BM Rotterdam, Netherlands</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Company Logo</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">nordic-harbor-mark.svg</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Owner / Director</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hendrik van der Berg (h.vanderberg@nordicharbor.nl)</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Director Phone</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">+31 6 5120 8840</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Section 3: Licensing & Footprint -->
+          <div class="bg-background border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Licensing &amp; Trade Footprint</h2>
+              <a href="../company-registration-step-2/CompanyRegistrationStep2.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                <i data-lucide="pencil" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                <span>Edit</span>
+              </a>
+            </div>
+            <dl class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Import License</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">NL-IMP-2026-88412</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Export License</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">NL-EXP-2026-44109</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Tax / VAT Number</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">NL854920184B01</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Offices &amp; Warehouses</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">2 offices · 3 warehouses</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Staff Count</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">48 staff</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Trade Countries</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Germany, China, UK, Singapore, USA</dd>
+              </div>
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Main Products</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Industrial valves, marine bearings, stainless fasteners</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Terms Acceptance & Submit -->
+          <form action="../registration-pending-approval/RegistrationPendingApproval.html" method="get" class="flex flex-col gap-gutter-lg pt-gutter-md border-t border-outline">
+            <label for="accept-terms" class="flex items-start gap-gutter-sm cursor-pointer">
+              <input id="accept-terms" name="accept_terms" type="checkbox" required class="mt-1 w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                I confirm that the company registration details, import/export license numbers, and tax identifiers above are accurate, and I accept the ClearConsign <a href="#" class="text-primary underline">Terms of Service</a> and <a href="#" class="text-primary underline">Data Processing Agreement</a>.
+              </span>
+            </label>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <!-- COMPONENT: button-secondary -->
+              <a href="../company-registration-step-2/CompanyRegistrationStep2.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface border border-outline-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-md py-2.5 rounded font-label transition-colors duration-state-change ease-state-change">
+                <i data-lucide="arrow-left" aria-hidden="true" class="w-4 h-4"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Step 2</span>
+              </a>
+
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 px-gutter-lg py-2.5 rounded font-label transition-colors duration-state-change ease-state-change cursor-pointer">
+                <i data-lucide="check-circle-2" aria-hidden="true" class="w-4 h-4"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Registration</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+
+</body></html>
